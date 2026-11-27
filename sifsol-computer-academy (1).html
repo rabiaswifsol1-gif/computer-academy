@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIFSOL Computer Academy | Learn Skills, Build Your Future</title>
+<meta name="description" content="SIFSOL Computer Academy, Punjab, Pakistan. Computer Basics, MS Office, Graphic Designing, Web Development, Video Editing and Freelancing courses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0b3a8c;--blue2:#1457d6;--navy:#071f4d;--orange:#ff7a1a;--orange2:#ff9a4d;--bg:#f5f8ff;--ink:#14213d;--mute:#5b6784;--card:#fff;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+section{padding:88px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;color:var(--navy);margin-bottom:12px}
+.lead{color:var(--mute);max-width:620px;margin-bottom:44px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(255,122,26,.35)}
+.btn-o:hover{transform:translateY(-3px);background:#f06a08;box-shadow:0 14px 30px rgba(255,122,26,.45)}
+.btn-w{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.45)}
+.btn-w:hover{background:#fff;color:var(--blue);transform:translateY(-3px)}
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,31,77,.92);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.15rem}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--orange),var(--orange2));display:grid;place-items:center;font-style:normal;font-weight:800}
+.logo small{display:block;font-size:.62rem;font-weight:500;color:#b9c8ee;letter-spacing:.3px;margin-top:-4px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:#dbe5ff;font-weight:500;font-size:.93rem;transition:color .2s}
+nav a:hover{color:var(--orange2)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+/* hero */
+.hero{padding:140px 0 110px;color:#fff;background:radial-gradient(900px 500px at 85% 20%,rgba(255,122,26,.28),transparent 60%),linear-gradient(135deg,var(--navy),var(--blue) 60%,var(--blue2));overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:999px;font-size:.85rem;margin-bottom:22px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.8rem);line-height:1.12;font-weight:800;margin-bottom:20px}
+.hero h1 span{color:var(--orange2)}
+.hero p{color:#cfdcff;font-size:1.1rem;max-width:520px;margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.8rem;color:var(--orange2)}
+.stats span{font-size:.85rem;color:#b9c8ee}
+.art{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+/* about */
+.about{background:var(--bg)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about p{color:var(--mute);margin-bottom:16px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pt{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 8px 24px rgba(11,58,140,.08);transition:transform .3s}
+.pt:hover{transform:translateY(-6px)}
+.pt .ic{font-size:1.8rem}.pt h3{font-size:1rem;margin:6px 0 2px;color:var(--navy)}.pt p{font-size:.88rem;margin:0}
+/* courses */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.course{background:var(--card);border-radius:var(--r);padding:30px 26px;border:1px solid #e4ebfa;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.course::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--blue2),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.course:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(11,58,140,.16);border-color:transparent}
+.course:hover::before{transform:scaleX(1)}
+.course .ic{width:58px;height:58px;border-radius:16px;background:#e9f0ff;display:grid;place-items:center;font-size:1.7rem;margin-bottom:18px}
+.course h3{color:var(--navy);margin-bottom:6px}
+.course p{color:var(--mute);font-size:.92rem;margin-bottom:18px}
+.meta{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #d5def5;padding-top:16px;font-size:.9rem}
+.meta .dur{color:var(--mute)}.meta b{color:var(--orange);font-size:1.05rem}
+/* why */
+.why{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+.why h2{color:#fff}.why .lead{color:#c3d2f5}
+.why .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.why .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:30px 24px;text-align:center;transition:background .3s,transform .3s}
+.why .box:hover{background:rgba(255,255,255,.16);transform:translateY(-6px)}
+.why .box .ic{font-size:2.3rem;margin-bottom:10px}
+.why .box p{color:#c3d2f5;font-size:.92rem}
+/* teachers */
+.t{text-align:center;background:#fff;border-radius:var(--r);padding:30px 20px;box-shadow:0 8px 28px rgba(11,58,140,.09);transition:transform .3s}
+.t:hover{transform:translateY(-8px)}
+.av{width:104px;height:104px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:2rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue2),var(--orange));border:5px solid #e9f0ff}
+.t h3{color:var(--navy)}.t span{color:var(--orange);font-weight:600;font-size:.9rem}.t p{color:var(--mute);font-size:.88rem;margin-top:6px}
+/* fees */
+.fees{background:var(--bg)}
+.tbl{overflow-x:auto;border-radius:var(--r);box-shadow:0 12px 36px rgba(11,58,140,.12);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--navy);color:#fff;text-align:left;padding:16px 22px;font-weight:700}
+td{padding:16px 22px;border-bottom:1px solid #e8eefb}
+tr:last-child td{border:0}
+tbody tr{transition:background .2s}tbody tr:hover{background:#fff6ee}
+td b{color:var(--orange)}
+.note{color:var(--mute);font-size:.88rem;margin-top:14px}
+/* reviews */
+.rev{background:#fff;border-radius:var(--r);padding:28px;border:1px solid #e4ebfa;transition:transform .3s,box-shadow .3s}
+.rev:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,58,140,.12)}
+.stars{color:var(--orange);letter-spacing:2px;margin-bottom:10px}
+.rev p{color:var(--mute);font-size:.94rem;margin-bottom:18px}
+.who{display:flex;align-items:center;gap:12px}
+.who i{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.who b{display:block;color:var(--navy);line-height:1.2}.who small{color:var(--mute)}
+/* admission */
+.adm{background:linear-gradient(135deg,var(--blue),var(--navy))}
+.adm .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.adm h2{color:#fff}.adm .lead{color:#c3d2f5;margin-bottom:20px}
+.adm ul{list-style:none;color:#e3ebff}.adm li{margin:10px 0}
+form{background:#fff;border-radius:22px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+form h3{color:var(--navy);margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #d6e0f7;border-radius:12px;font:inherit;background:#f9fbff;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 4px rgba(20,87,214,.14)}
+textarea{resize:vertical;min-height:96px}
+form .btn{width:100%;justify-content:center;margin-top:20px}
+#ok{display:none;margin-top:14px;padding:12px 14px;background:#e8f8ee;color:#136b34;border-radius:10px;font-size:.9rem}
+/* contact */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.cc{background:var(--bg);border-radius:var(--r);padding:28px;text-align:center;transition:transform .3s,background .3s}
+.cc:hover{transform:translateY(-6px);background:#eaf1ff}
+.cc .ic{font-size:2rem}.cc h3{color:var(--navy);margin:8px 0 4px}.cc p{color:var(--mute);font-size:.94rem}
+/* footer */
+footer{background:var(--navy);color:#b9c8ee;padding:60px 0 24px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:34px}
+footer h4{color:#fff;margin-bottom:12px}footer li{list-style:none;margin:6px 0;font-size:.92rem}
+footer a:hover{color:var(--orange2)}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;text-align:center;font-size:.85rem}
+/* floating */
+.fab{position:fixed;right:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.6rem;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .25s}
+.fab:hover{transform:scale(1.12)}
+.wa{bottom:20px;background:#25d366}
+.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.call{bottom:90px;background:var(--orange)}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .hero .wrap,.about .wrap,.adm .wrap{grid-template-columns:1fr}
+ .art{max-width:420px;margin:auto}
+ .fg{grid-template-columns:1fr}
+ section{padding:68px 0}
+ .burger{display:block}
+ nav ul{position:absolute;top:68px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:max-height .35s}
+ nav ul.open{max-height:460px}
+ nav li a{display:block;padding:14px 24px;border-top:1px solid rgba(255,255,255,.08)}
+}
+@media(max-width:480px){.pts{grid-template-columns:1fr}.hero{padding-top:118px}form{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a href="#home" class="logo"><i>S</i><div>SIFSOL<small>Computer Academy</small></div></a>
+  <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  <nav><ul id="menu">
+   <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#courses">Courses</a></li>
+   <li><a href="#teachers">Teachers</a></li><li><a href="#fees">Fees</a></li><li><a href="#reviews">Reviews</a></li>
+   <li><a href="#admission">Admission</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <span class="badge">🎓 Admissions open · Punjab, Pakistan</span>
+   <h1>Learn Computer Skills For Your <span>Bright Future</span></h1>
+   <p>Learn Skills, Build Your Future. Hands-on courses in design, web development, video editing and freelancing, taught by working professionals.</p>
+   <div class="cta">
+    <a href="#admission" class="btn btn-o">Join Now</a>
+    <a href="#courses" class="btn btn-w">Explore Courses</a>
+   </div>
+   <div class="stats">
+    <div><b>1000+</b><span>Students trained</span></div>
+    <div><b>6</b><span>Job-ready courses</span></div>
+    <div><b>100%</b><span>Practical classes</span></div>
+   </div>
+  </div>
+  <svg class="art" viewBox="0 0 480 400" role="img" aria-label="Student learning on a computer">
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+   <circle cx="240" cy="200" r="170" fill="rgba(255,255,255,.07)"/>
+   <rect x="70" y="60" width="340" height="215" rx="16" fill="#0a2a66" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+   <rect x="84" y="74" width="312" height="187" rx="8" fill="#10408f"/>
+   <circle cx="100" cy="88" r="4" fill="#ff7a1a"/><circle cx="114" cy="88" r="4" fill="#ffd166"/><circle cx="128" cy="88" r="4" fill="#4ade80"/>
+   <g font-family="monospace" font-size="14"><text x="102" y="125" fill="#ff9a4d">&lt;html&gt;</text><text x="120" y="150" fill="#9fc2ff">&lt;h1&gt;Hello World&lt;/h1&gt;</text><text x="120" y="175" fill="#7ce0a6">&lt;p&gt;Build skills&lt;/p&gt;</text><text x="102" y="200" fill="#ff9a4d">&lt;/html&gt;</text></g>
+   <rect x="102" y="215" width="150" height="10" rx="5" fill="url(#g1)"/><rect x="262" y="215" width="70" height="10" rx="5" fill="#fff" opacity=".25"/>
+   <path d="M40 300h400l-30 38H70z" fill="#d9e4ff"/><rect x="190" y="275" width="100" height="14" fill="#a9bde8"/>
+   <g transform="translate(375 70) rotate(10)"><rect width="84" height="84" rx="20" fill="url(#g1)"/><text x="42" y="58" text-anchor="middle" font-size="44">🎓</text></g>
+   <g transform="translate(18 150) rotate(-8)"><rect width="76" height="76" rx="18" fill="#fff"/><text x="38" y="53" text-anchor="middle" font-size="38">🎨</text></g>
+   <g transform="translate(395 220)"><rect width="70" height="70" rx="18" fill="#fff"/><text x="35" y="48" text-anchor="middle" font-size="34">🎬</text></g>
+  </svg>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="rv">
+   <h2>About SIFSOL Computer Academy</h2>
+   <p>SIFSOL Computer Academy helps students and job seekers in Punjab learn the computer skills that employers and clients pay for. We teach step by step, with real projects from the first week.</p>
+   <p>Whether you are starting from zero or want to earn online as a freelancer, our small batches and friendly teachers make sure nobody is left behind.</p>
+   <a href="#courses" class="btn btn-o">See Our Courses</a>
+  </div>
+  <div class="pts rv">
+   <div class="pt"><div class="ic">👩‍🏫</div><h3>Friendly teachers</h3><p>Ask questions freely and get personal attention.</p></div>
+   <div class="pt"><div class="ic">💻</div><h3>Practice on computers</h3><p>Every class includes hands-on lab time.</p></div>
+   <div class="pt"><div class="ic">🧑‍🤝‍🧑</div><h3>Small batches</h3><p>Limited seats so every student gets support.</p></div>
+   <div class="pt"><div class="ic">🚀</div><h3>Career guidance</h3><p>Help with CVs, portfolios and online profiles.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="courses">
+ <div class="wrap center">
+  <h2 class="rv">Our Courses</h2>
+  <p class="lead rv">Pick a course that fits your goals. Every course ends with a project and a certificate.</p>
+  <div class="grid" id="courseGrid" style="text-align:left"></div>
+ </div>
+</section>
+
+<section class="why">
+ <div class="wrap center">
+  <h2 class="rv">Why Choose Us</h2>
+  <p class="lead rv">Four reasons students trust SIFSOL with their future.</p>
+  <div class="grid">
+   <div class="box rv"><div class="ic">🏅</div><h3>Expert Teachers</h3><p>Experienced instructors who work in the industry.</p></div>
+   <div class="box rv"><div class="ic">🛠️</div><h3>Practical Classes</h3><p>Learn by doing, with real projects every week.</p></div>
+   <div class="box rv"><div class="ic">💰</div><h3>Affordable Fee</h3><p>Quality training at a price families can manage.</p></div>
+   <div class="box rv"><div class="ic">📜</div><h3>Certificate</h3><p>Receive a course completion certificate.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="teachers">
+ <div class="wrap center">
+  <h2 class="rv">Our Teachers</h2>
+  <p class="lead rv">Learn from instructors who know the work and love to teach.</p>
+  <div class="grid" id="tGrid"></div>
+ </div>
+</section>
+
+<section class="fees" id="fees">
+ <div class="wrap center">
+  <h2 class="rv">Fee Structure</h2>
+  <p class="lead rv">Simple, clear fees with no hidden charges.</p>
+  <div class="tbl rv" style="text-align:left">
+   <table>
+    <thead><tr><th>Course</th><th>Duration</th><th>Monthly Fee</th><th>Total Fee</th></tr></thead>
+    <tbody id="feeBody"></tbody>
+   </table>
+  </div>
+  <p class="note">Admission fee and any discounts: please ask at the academy or on WhatsApp.</p>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="wrap center">
+  <h2 class="rv">Student Reviews</h2>
+  <p class="lead rv">What our students say about learning at SIFSOL.</p>
+  <div class="grid" id="rGrid" style="text-align:left"></div>
+ </div>
+</section>
+
+<section class="adm" id="admission">
+ <div class="wrap">
+  <div>
+   <h2>Start Your Admission Today</h2>
+   <p class="lead">Fill in the form and we will contact you to confirm your seat and batch timing.</p>
+   <ul><li>✅ New batches start every month</li><li>✅ Free demo class available</li><li>✅ Morning and evening timings</li></ul>
+  </div>
+  <form id="admForm">
+   <h3>Admission Form</h3>
+   <label for="n">Full Name</label><input id="n" required placeholder="Your name">
+   <label for="p">Phone Number</label><input id="p" type="tel" required placeholder="03XX XXXXXXX">
+   <label for="c">Select Course</label>
+   <select id="c" required><option value="">Choose a course</option></select>
+   <label for="m">Message</label><textarea id="m" placeholder="Preferred timing or any question"></textarea>
+   <button class="btn btn-o" type="submit">Submit Admission Request</button>
+   <div id="ok">Thank you! WhatsApp will open with your details. Send the message to complete your request.</div>
+  </form>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap center">
+  <h2 class="rv">Contact Us</h2>
+  <p class="lead rv">Visit the academy, call us, or message us on WhatsApp.</p>
+  <div class="cards">
+   <div class="cc rv"><div class="ic">📍</div><h3>Address</h3><p>SIFSOL Computer Academy,<br>Main Road, Punjab, Pakistan</p></div>
+   <div class="cc rv"><div class="ic">📞</div><h3>Phone</h3><p><a href="tel:+923001234567">+92 300 1234567</a></p></div>
+   <div class="cc rv"><div class="ic">💬</div><h3>WhatsApp</h3><p><a href="https://wa.me/923001234567" target="_blank" rel="noopener">+92 300 1234567</a></p></div>
+   <div class="cc rv"><div class="ic">🕘</div><h3>Timing</h3><p>Mon to Sat<br>9:00 AM to 8:00 PM</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><div class="logo" style="margin-bottom:12px"><i>S</i><div>SIFSOL<small>Computer Academy</small></div></div><p style="font-size:.92rem;max-width:320px">Learn Skills, Build Your Future. Practical computer education in Punjab, Pakistan.</p></div>
+   <div><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#courses">Courses</a></li><li><a href="#fees">Fee Structure</a></li><li><a href="#admission">Admission</a></li></ul></div>
+   <div><h4>Visit Us</h4><ul><li>📍 Main Road, Punjab, Pakistan</li><li>📞 +92 300 1234567</li><li>🕘 Mon to Sat, 9:00 AM to 8:00 PM</li></ul></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> SIFSOL Computer Academy. All rights reserved.</div>
+ </div>
+</footer>
+
+<a class="fab wa" href="https://wa.me/923001234567?text=Hello%20SIFSOL%20Computer%20Academy" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.200 1.300.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.800.9c.3.100.4.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+</a>
+<a class="fab call" href="tel:+923001234567" aria-label="Call now">📞</a>
+
+<script>
+const courses=[
+ {n:"Computer Basics",d:"2 Months",i:"🖥️",t:"Typing, Windows, internet, email and safe computer use for complete beginners.",f:3000},
+ {n:"MS Office",d:"3 Months",i:"📊",t:"Word, Excel, PowerPoint and Outlook for office jobs and daily work.",f:3500},
+ {n:"Graphic Designing",d:"4 Months",i:"🎨",t:"Photoshop, Illustrator and Canva: logos, posters and social media designs.",f:4500},
+ {n:"Web Development",d:"6 Months",i:"🌐",t:"HTML, CSS, JavaScript and WordPress to build modern, responsive websites.",f:5000},
+ {n:"Video Editing",d:"3 Months",i:"🎬",t:"Edit YouTube, reels and promo videos with professional tools and effects.",f:4500},
+ {n:"Freelancing",d:"2 Months",i:"💼",t:"Create Fiverr and Upwork profiles, find clients and earn online.",f:4000}
+];
+const months=s=>parseInt(s);
+const rs=n=>"Rs. "+n.toLocaleString("en-PK");
+document.getElementById("courseGrid").innerHTML=courses.map(c=>`<article class="course rv"><div class="ic">${c.i}</div><h3>${c.n}</h3><p>${c.t}</p><div class="meta"><span class="dur">⏱ ${c.d}</span><b>${rs(c.f)}/month</b></div></article>`).join("");
+document.getElementById("feeBody").innerHTML=courses.map(c=>`<tr><td>${c.i} ${c.n}</td><td>${c.d}</td><td>${rs(c.f)}</td><td><b>${rs(c.f*months(c.d))}</b></td></tr>`).join("");
+document.getElementById("c").innerHTML+=courses.map(c=>`<option>${c.n}</option>`).join("");
+const teachers=[["Sir Ahmed","Web Development","8+ years building websites and apps."],["Miss Ayesha","Graphic Designing","Brand designer with a creative eye."],["Sir Usman","MS Office & Basics","Patient teacher for beginners."],["Miss Hira","Video Editing","Professional editor and content creator."]];
+document.getElementById("tGrid").innerHTML=teachers.map(t=>`<div class="t rv"><div class="av">${t[0].split(" ")[1][0]}</div><h3>${t[0]}</h3><span>${t[1]}</span><p>${t[2]}</p></div>`).join("");
+const reviews=[["Ali Raza","Web Development","I built my first website in three months. The teacher explains every step clearly."],["Fatima Noor","Graphic Designing","Now I make logos for clients and earn from home. Thank you SIFSOL!"],["Hamza Khan","Freelancing","I got my first Fiverr order within a month of finishing the course."],["Sana Malik","MS Office","The classes are practical and the fee is very affordable."],["Bilal Ahmad","Video Editing","I now edit videos for YouTube channels. Great teachers and good lab."],["Maryam Iqbal","Computer Basics","I started with zero knowledge and now use a computer confidently."]];
+document.getElementById("rGrid").innerHTML=reviews.map(r=>`<div class="rev rv"><div class="stars">★★★★★</div><p>“${r[2]}”</p><div class="who"><i>${r[0][0]}</i><div><b>${r[0]}</b><small>${r[1]} student</small></div></div></div>`).join("");
+document.getElementById("yr").textContent=new Date().getFullYear();
+document.getElementById("burger").onclick=()=>document.getElementById("menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>document.getElementById("menu").classList.remove("open"));
+document.getElementById("admForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const msg=`Admission Request%0AName: ${encodeURIComponent(n.value)}%0APhone: ${encodeURIComponent(p.value)}%0ACourse: ${encodeURIComponent(c.value)}%0AMessage: ${encodeURIComponent(m.value)}`;
+ document.getElementById("ok").style.display="block";
+ window.open("https://wa.me/923001234567?text="+msg,"_blank");
+ e.target.reset();
+});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
